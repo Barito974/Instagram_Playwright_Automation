@@ -6,10 +6,9 @@ export class LandingPage {
   async ValidateDashboardText() {
     return await this.page.getByText("Not now").click();
   }
-  async SearchUser() {
+  async SearchUser(username: string) {
     await this.page.locator("//*[@aria-label='Search']").click();
-    await this.page.locator("//*[@placeholder='Search']").first().fill("__p4ko__");
-    await this.page.locator("//*[text()='__p4ko__']").click();
-
+    await this.page.locator("//*[@placeholder='Search']").first().fill(username);
+    await this.page.locator(`//*[text()='${username}']`).click();
   }
 }

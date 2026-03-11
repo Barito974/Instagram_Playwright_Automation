@@ -11,4 +11,4 @@ let testData = loadJsonFile("testdata.json");
 // Test Data From JSON File
 export const EMAIL = testData.email;
 export const PASSWORD = testData.password;
-
+export const TARGETS = testData.targets || [];
