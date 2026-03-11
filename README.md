@@ -21,7 +21,7 @@ Before running the test, ensure you have the following installed:
 ## Setup
 1. Clone this repository:
    ```sh
-   git clone https://github.com/Beardo-cs/Instagram_Playwright_Automation
+   git clone https://github.com/Barito974/Instagram_Playwright_Automation
    cd Instagram_Playwright_Automation
    ```
 2. Install dependencies:
@@ -119,3 +119,7 @@ Il suffit d'éxécuter la commande :
 '''sh
 npm audit --fix
 '''
+
+## Sources
+This project has been updated, from this (repository)[https://github.com/Beardo-cs/Instagram_Playwright_Automation], which was an old github project made by (Beardo-CS)[https://github.com/Beardo-cs/], an indian engineer.
+I prefer to mention that I began from his work, as I wanted to be able to test playwright directly :)
