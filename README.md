@@ -1,13 +1,17 @@
-# Instagram E2E Test with Playwright
+# 🤖 Instagram Playwright Automation
 
+## 🌟 Présentation
+Ce projet est un outil d'automatisation robuste (End-to-End) pour Instagram, conçu avec **Playwright**. Il ne s'agit pas d'un simple script de clic basique, mais d'une automatisation dotée d'**intelligence de navigation** :
 
-## Overview
-This repository contains an end-to-end (E2E) test for Instagram using Playwright. The test performs the following actions:
-- Logs into Instagram.
-- Searches for a user.
-- Clicks on the message button.
-- Validates the username.
-- Sends a message to the user.
+- 🔐 **Connexion automatisée** à Instagram avec gestion adaptative de la bannière de cookies.
+- 🎯 **Ciblage dynamique** : Parcours d'une liste JSON paramétrable d'utilisateurs (`targets`).
+- 🧠 **Compréhension intelligente du DOM** : 
+  - Détecte l'état d'abonnement (sait cliquer sur "Message" ou trouver le menu "Options" si la discussion directe est masquée).
+  - Contourne les difficultés liées aux traductions aléatoires d'Instagram (français/anglais) en ciblant les nœuds du DOM natif React (`contenteditable="true"`).
+- 📸 **Auto-documentation des échecs** : Sauvegarde intelligemment une copie statique HTML du DOM en cas de modification de l'interface par Meta, permettant un débogage ultra-rapide sans rouler la tête sur le clavier.
+- 🚀 **Prêt pour l'intégration continue** : Fonctionne parfaitement en mode Headless (invisible) en tâche de fond.
+
+*(Prochaine étape prévue : Intégration d'un pont Telnet pour chatter sur Instagram en direct depuis son Terminal de Commandes Linux/Windows)*
 
 ## Prerequisites
 Before running the test, ensure you have the following installed:
@@ -41,6 +45,8 @@ Example `testdata.json`:
   "password": "your-password"
 }
 ```
+
+Don't forget to set up an instagram account for these tests, as it'll require a valid account to log in at. Furthermore, you can configurite all this in the `playwright.config.ts` file.
 
 ### Fragments
 Fragments are required if we have different configurations for development, production, and staging environments. This ensures that different `APPLICATION_URL` and API endpoints are correctly set up based on the environment.
@@ -106,3 +112,10 @@ To generate a Playwright report after execution:
 npx playwright show-report
 ```
 
+## Fixing apps
+Il semble que certains modules ne soient pas à jours et présentes des failles.
+Il suffit d'éxécuter la commande :
+
+'''sh
+npm audit --fix
+'''
